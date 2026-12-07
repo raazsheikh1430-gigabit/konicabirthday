@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konica | Birthday Portfolio 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --bg:#100b17;
+  --pink:#f3a8c8;
+  --rose:#d76b9e;
+  --cream:#fff3f6;
+  --muted:#c5aebd;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:linear-gradient(-45deg,#100b17,#251329,#182039,#35182f,#100b17);
+  background-size:400% 400%;
+  animation:backgroundShift 22s ease infinite;
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+@keyframes backgroundShift {
+  0% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+  100% {background-position:0% 50%}
+}
+
+/* SOFT MOVING COLOUR CLOUDS */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:-20%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 25%,#f3a8c82b,transparent 27%),
+    radial-gradient(circle at 82% 30%,#8d79e52b,transparent 25%),
+    radial-gradient(circle at 50% 85%,#55c8d322,transparent 30%);
+  filter:blur(28px);
+  animation:cloudDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  from {transform:translate3d(-2%,1%,0) scale(1)}
+  to {transform:translate3d(3%,-2%,0) scale(1.08)}
+}
+
+/* FLOATING HEARTS AND STARS */
+
+#ambient-effects {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.ambient {
+  position:absolute;
+  bottom:-60px;
+  opacity:0;
+  animation:floatUp linear infinite;
+  filter:drop-shadow(0 0 9px currentColor);
+  will-change:transform,opacity;
+}
+
+@keyframes floatUp {
+  0% {transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:0}
+  12% {opacity:.7}
+  85% {opacity:.45}
+  100% {transform:translate3d(var(--drift),-115vh,0) rotate(35deg) scale(1.25);opacity:0}
+}
+
+/* KEEP CONTENT ABOVE BACKGROUND */
+
+#login,.nav,#site,#music {
+  position:relative;
+  z-index:1;
+}
+
+button,input {font:inherit}
+.hidden {display:none!important}
+
+/* LOGIN */
+
+#login {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:radial-gradient(ellipse at 50% 20%,#6e3157,#24172e 45%,#100b17);
+}
+
+.login-card {
+  width:min(100%,420px);
+  padding:42px 30px;
+  border:1px solid #f3a8c84d;
+  border-radius:26px;
+  background:#170f20;
+  box-shadow:0 25px 90px #0008;
+  text-align:center;
+}
+
+.brand {
+  font-size:50px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  text-transform:uppercase;
+  letter-spacing:3px;
+  color:var(--pink);
+  font-size:11px;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+.login-card h1 {
+  font-size:50px;
+  margin:15px 0;
+}
+
+.login-card h1 em {color:var(--pink)}
+
+.login-card p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+.field {text-align:left;margin:17px 0}
+
+.field label {
+  display:block;
+  color:var(--pink);
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.field input {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ffffff30;
+  background:#ffffff0b;
+  color:white;
+  outline:none;
+}
+
+.field input:focus {border-color:var(--pink)}
+
+.btn {
+  border:0;
+  border-radius:30px;
+  padding:13px 24px;
+  background:linear-gradient(110deg,#d76b9e,#f3a8c8);
+  color:#24101c;
+  font-weight:bold;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #d76b9e55;
+}
+
+.login-card .btn {width:100%;margin-top:10px}
+
+.error {
+  color:#ff9ebc!important;
+  font-size:12px!important;
+  margin-top:12px;
+}
+
+/* NAVIGATION */
+
+#site {display:none}
+
+.nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 5%;
+  background:#100b17ed;
+  border-bottom:1px solid #ffffff20;
+}
+
+.logo {
+  font-family:'Playfair Display';
+  font-size:24px;
+  color:var(--pink);
+}
+
+.navlinks {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.navlinks a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+
+.navlinks a:hover {color:var(--pink)}
+
+.wrap {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+/* HERO */
+
+.hero {
+  min-height:85vh;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+  padding:60px 0;
+}
+
+.hero h1 {
+  font-size:clamp(48px,8vw,85px);
+  margin:20px 0;
+  line-height:1.1;
+}
+
+.hero h1 em {
+  color:var(--pink);
+  text-shadow:0 0 18px #f3a8c855;
+  animation:accentPulse 4s ease-in-out infinite;
+}
+
+@keyframes accentPulse {
+  0%,100% {text-shadow:0 0 12px #f3a8c844}
+  50% {text-shadow:0 0 28px #f3a8c8aa,0 0 42px #a78bfa55}
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:500px;
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid #f3a8c855;
+  color:var(--pink);
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+/* SCRAPBOOK DESIGN */
+
+.scrapbook-wrap {
+  min-height:390px;
+  padding:24px;
+  background:linear-gradient(145deg,#e8e5df,#c9c4bd);
+  border-radius:25px;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+
+.scrapbook-card {
+  width:100%;
+  min-height:300px;
+  position:relative;
+  transform:rotate(-4deg);
+  padding:30px 20px 24px;
+  color:#302a2a;
+
+  background:
+  repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    #b9c9d5 28px,
+    #b9c9d5 29px
+  ),
+  linear-gradient(110deg,#fffef9,#f1eee4);
+
+  box-shadow:0 16px 24px #17101f55;
+  border:1px solid #d8d1c4;
+  animation:cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%,100% {translate:0 0}
+  50% {translate:0 -9px}
+}
+
+.scrapbook-card:before {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:42px;
+  border-left:1px solid #d8aeb0;
+}
+
+.scrapbook-top {
+  font-family:Georgia,serif;
+  font-size:25px;
+  text-align:center;
+  margin:2px 0 13px;
+}
+
+.scrapbook-top span {
+  font-style:italic;
+  font-weight:bold;
+  font-size:1.25em;
+}
+
+.cutout-title {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+}
+
+.word {
+  display:flex;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:2px;
+}
+
+.word span {
+  display:inline-block;
+  padding:3px 5px;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  font-size:clamp(21px,4.1vw,38px);
+  box-shadow:1px 2px 2px #0002;
+  transform:rotate(-3deg);
+  animation:letterGlow 3.8s ease-in-out infinite alternate;
+  transition:transform .3s,filter .3s;
+}
+
+.word span:nth-child(2n) {animation-delay:.5s}
+.word span:nth-child(3n) {animation-delay:1s}
+
+.word span:hover {
+  transform:translateY(-7px) rotate(4deg) scale(1.12);
+  filter:saturate(1.4);
+}
+
+@keyframes letterGlow {
+  0% {filter:saturate(.9) brightness(1);box-shadow:1px 2px 2px #0002}
+  100% {filter:saturate(1.35) brightness(1.12);box-shadow:0 0 14px #f3a8c855,2px 4px 8px #0002}
+}
+
+.happy span:nth-child(1){background:#e6b84d;color:#a13d3c}
+.happy span:nth-child(2){background:#f1d7a3;color:#315d65}
+.happy span:nth-child(3){background:#a7c28d;color:#7c3158}
+.happy span:nth-child(4){background:#d78da8;color:#244d5d}
+.happy span:nth-child(5){background:#9c9acb;color:white}
+
+.birthday span:nth-child(1){background:#d56e70;color:white}
+.birthday span:nth-child(2){background:#9d9cc8;color:#513d63}
+.birthday span:nth-child(3){background:#e7b5a0;color:#2c5364}
+.birthday span:nth-child(4){background:#a8bd8e;color:#8c3d5b}
+.birthday span:nth-child(5){background:#e6c15d;color:#8c4054}
+.birthday span:nth-child(6){background:#d9b1bd;color:#344d59}
+.birthday span:nth-child(7){background:#a4b9c9;color:#9b4652}
+.birthday span:nth-child(8){background:#d68ca0;color:white}
+
+.scrapbook-note {
+  text-align:center;
+  margin-top:17px;
+  font-family:Georgia,serif;
+  font-style:italic;
+  font-weight:bold;
+  font-size:16px;
+}
+
+.scrapbook-sign {
+  text-align:center;
+  font-family:Georgia,serif;
+  font-style:italic;
+  font-size:12px;
+  margin-top:5px;
+}
+
+.doodle-heart {
+  position:absolute;
+  font-size:55px;
+  color:#a18b6e;
+}
+
+.heart-left {
+  left:13px;
+  top:35px;
+  transform:rotate(-17deg);
+}
+
+.heart-right {
+  right:12px;
+  bottom:42px;
+  transform:rotate(14deg);
+}
+
+.tape {
+  position:absolute;
+  width:65px;
+  height:17px;
+  background:#d8c8a8aa;
+  top:-7px;
+}
+
+.tape-one {
+  left:28px;
+  transform:rotate(-18deg);
+}
+
+.tape-two {
+  right:24px;
+  transform:rotate(16deg);
+}
+
+/* SECTIONS */
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #ffffff20;
+}
+
+.section h2 {
+  font-size:clamp(32px,5vw,48px);
+  margin:12px 0 20px;
+}
+
+.section-intro {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:650px;
+  margin-bottom:30px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.tile {
+  background:linear-gradient(145deg,#211629,#17101f);
+  border:1px solid #ffffff20;
+  border-radius:20px;
+  padding:25px;
+  min-height:190px;
+}
+
+.tile .icon {font-size:35px}
+
+.tile h3 {
+  font-size:24px;
+  margin:15px 0;
+}
+
+.tile p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* TIMELINE */
+
+.timeline {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.moment {
+  border-left:2px solid var(--rose);
+  padding:12px 18px;
+}
+
+.moment strong {
+  color:var(--pink);
+  font-size:12px;
+}
+
+.moment h3 {
+  margin:12px 0;
+  font-size:22px;
+}
+
+.moment p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* LETTER */
+
+.letter {
+  background:linear-gradient(135deg,#2b1a31,#1a1222);
+  border:1px solid #f3a8c844;
+  border-radius:24px;
+  padding:35px;
+  max-width:800px;
+}
+
+.letter h2 {color:var(--pink)}
+
+.letter p {
+  color:#ead9e2;
+  line-height:2;
+  margin:14px 0;
+}
+
+.signature {
+  font-family:'Playfair Display';
+  font-style:italic;
+  color:var(--pink);
+  font-size:22px;
+}
+
+/* SURPRISE */
+
+.surprise {
+  text-align:center;
+  background:radial-gradient(ellipse,#4d2440,#1b1324 75%);
+  border:1px solid #f3a8c844;
+  border-radius:26px;
+  padding:45px 20px;
+}
+
+.gift {
+  font-size:90px;
+  cursor:pointer;
+  display:inline-block;
+  animation:bob 2.5s infinite;
+}
+
+@keyframes bob {
+  50% {transform:translateY(-12px)}
+}
+
+.surprise p {
+  color:var(--muted);
+  margin:20px auto;
+  max-width:500px;
+  line-height:1.8;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position:fixed;
+  top:-30px;
+  z-index:30;
+  pointer-events:none;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(600deg);
+    opacity:0;
+  }
+}
+
+/* MUSIC */
+
+#music {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:20;
+  border:1px solid #f3a8c855;
+  background:#25182c;
+  color:var(--pink);
+  border-radius:30px;
+  padding:12px 18px;
+  cursor:pointer;
+}
+
+footer {
+  text-align:center;
+  padding:35px;
+  color:#a98d9d;
+  font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+
+  .nav {
+    flex-direction:column;
+    gap:15px;
+    align-items:flex-start;
+  }
+
+  .navlinks {gap:13px}
+
+  .hero {
+    grid-template-columns:1fr;
+  }
+
+  .scrapbook-wrap {
+    min-height:320px;
+    padding:20px 12px;
+  }
+
+  .scrapbook-card {
+    min-height:260px;
+    padding:27px 12px 18px;
+  }
+
+  .doodle-heart {font-size:42px}
+
+  .grid,.timeline {
+    grid-template-columns:1fr;
+  }
+
+  .section {padding:55px 0}
+
+  .letter {padding:22px}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="ambient-effects" aria-hidden="true"></div>
+
+<!-- LOGIN PAGE -->
+
+<section id="login">
+
+  <div class="login-card">
+
+    <div class="brand">🎀</div>
+
+    <div class="kicker">
+      A Private Birthday Surprise
+    </div>
+
+    <h1>
+      Welcome,<br>
+      <em>Konica</em>
+    </h1>
+
+    <p>
+      A little celebration made just for you.
+      Sign in to open your birthday portfolio.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label>Username</label>
+        <input id="username" type="text"
+        placeholder="Enter username" required>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="password" type="password"
+        inputmode="numeric"
+        placeholder="Enter password" required>
+      </div>
+
+      <button class="btn" type="submit">
+        Unlock My Birthday ✨
+      </button>
+
+      <p class="error" id="error"></p>
+
+    </form>
+
+    <p style="font-size:11px">
+      Made with love for Konica 💗
+    </p>
+
+  </div>
+</section>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="site">
+
+  <nav class="nav">
+
+    <div class="logo">Its My Friend Birthday</div>
+
+    <div class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#moments">Moments</a>
+      <a href="#letter">Letter</a>
+    </div>
+
+  </nav>
+
+
+  <!-- HOME -->
+
+  <header class="wrap hero" id="home">
+
+    <div>
+
+      <span class="tag">
+        ✦ TODAY IS ALL ABOUT YOU ✦
+      </span>
+
+      <h1>
+        Happy Birthday,<br>
+        <em>Madam Ji!</em>
+      </h1>
+
+      <p>
+        Dear Konica, welcome to your own little
+        corner of the internet — a birthday
+        portfolio filled with sweet wishes,
+        happy thoughts and surprises.
+      </p>
+
+      <br>
+
+      <a href="#letter">
+        <button class="btn">
+          Read Your Birthday Letter 💌
+        </button>
+      </a>
+
+    </div>
+
+
+    <!-- SCRAPBOOK GREETING -->
+
+    <div class="scrapbook-wrap">
+
+      <div class="scrapbook-card">
+
+        <span class="doodle-heart heart-left">♡</span>
+        <span class="doodle-heart heart-right">♡</span>
+
+        <div class="scrapbook-top">
+          dear <span>Konica</span>
+        </div>
+
+        <div class="cutout-title">
+
+          <div class="word happy">
+            <span>H</span>
+            <span>A</span>
+            <span>P</span>
+            <span>P</span>
+            <span>Y</span>
+          </div>
+
+          <div class="word birthday">
+            <span>B</span>
+            <span>I</span>
+            <span>R</span>
+            <span>T</span>
+            <span>H</span>
+            <span>D</span>
+            <span>A</span>
+            <span>Y</span>
+          </div>
+
+        </div>
+
+        <div class="scrapbook-note">
+          wishing you all the very best!
+        </div>
+
+        <div class="scrapbook-sign">
+          from your friend ♡
+        </div>
+
+        <span class="tape tape-one"></span>
+        <span class="tape tape-two"></span>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+
+    <div class="wrap">
+
+      <div class="kicker">
+        01 / THE BIRTHDAY GIRL
+      </div>
+
+      <h2>A Little Spotlight On You</h2>
+
+      <p class="section-intro">
+        Today deserves a pause to celebrate
+        the person you are. May this next chapter
+        bring you confidence, laughter, kind people
+        and beautiful opportunities.
+      </p>
+
+      <div class="grid">
+
+        <article class="tile">
+          <div class="icon">👑</div>
+          <h3>Madam Ji</h3>
+          <p>
+            Queen for the day — officially in
+            charge of eating the biggest slice of cake.
+          </p>
+        </article>
+
+        <article class="tile">
+          <div class="icon">🌷</div>
+          <h3>Sweetheart</h3>
+          <p>
+            May your kindness come back to you
+            in a hundred lovely ways.
+          </p>
+        </article>
+
+        <article class="tile">
+          <div class="icon">🧸</div>
+          <h3>Babes</h3>
+          <p>
+            Keep smiling, enjoy the little things
+            and never forget how special you are.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- WISHES -->
+
+  <section class="section" id="wishes">
+
+    <div class="wrap">
+
+      <div class="kicker">
+        02 / WISHES FOR YOUR YEAR
+      </div>
+
+      <h2>May Your Days Be Full Of...</h2>
+
+      <div class="grid">
+
+        <article class="tile">
+          <div class="icon">☀️</div>
+          <h3>Bright Mornings</h3>
+          <p>
+            Fresh beginnings, hopeful plans
+            and reasons to wake up excited.
+          </p>
+        </article>
+
+        <article class="tile">
+          <div class="icon">💐</div>
+          <h3>Beautiful Surprises</h3>
+          <p>
+            Unexpected happiness, thoughtful
+            gestures and memories worth keeping.
+          </p>
+        </article>
+
+        <article class="tile">
+          <div class="icon">✨</div>
+          <h3>Big Dreams</h3>
+          <p>
+            Courage to chase what you love
+            and the strength to make it happen.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LITTLE JOYS -->
+
+  <section class="section" id="moments">
+
+    <div class="wrap">
+
+      <div class="kicker">
+        03 / LITTLE JOYS
+      </div>
+
+      <h2>Your Birthday Mood Board</h2>
+
+      <p class="section-intro">
+        No photos needed — just a few tiny
+        reminders of how a perfect birthday
+        should feel.
+      </p>
+
+      <div class="timeline">
+
+        <div class="moment">
+          <strong>THE MORNING</strong>
+          <h3>Wake Up & Sparkle ☀️</h3>
+          <p>
+            Start slow, smile wide and let
+            the birthday wishes roll in.
+          </p>
+        </div>
+
+        <div class="moment">
+          <strong>THE AFTERNOON</strong>
+          <h3>Flowers & Cake 🌸</h3>
+          <p>
+            Enjoy your favourite treats and
+            let someone spoil you a little.
+          </p>
+        </div>
+
+        <div class="moment">
+          <strong>THE EVENING</strong>
+          <h3>Make A Wish 🎂</h3>
+          <p>
+            Blow out the candles and save
+            a little dream for the year ahead.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PERSONAL LETTER -->
+
+  <section class="section" id="letter">
+
+    <div class="wrap">
+
+      <div class="kicker">
+        04 / A NOTE FOR YOU
+      </div>
+
+      <h2>Open When You Need A Smile</h2>
+
+      <div class="letter">
+
+        <h2>𝒟𝑒𝒶𝓇 𝒦𝑜𝓃𝒾𝒸𝒶, 🌸💗</h2>
+
+        <p>𝐻𝒶𝓅𝓅𝓎 𝐵𝒾𝓇𝓉𝒽𝒹𝒶𝓎! 🎂✨</p>
+
+        <p>𝐹𝒾𝓇𝓈𝓉 𝑜𝒻 𝒶𝓁𝓁, 𝐼 𝒽𝑜𝓅𝑒 𝓎𝑜𝓊 𝒽𝒶𝓋𝑒 𝒶 𝒹𝒶𝓎 𝒶𝓈 𝒷𝑒𝒶𝓊𝓉𝒾𝒻𝓊𝓁 𝒶𝓈 𝓎𝑜𝓊𝓇 𝓈𝓂𝒾𝓁𝑒. 😊</p>
+
+        <p>𝒴𝑜𝓊 𝓀𝓃𝑜𝓌, 𝑜𝓃𝑒 𝓉𝒽𝒾𝓃𝑔 𝐼 𝒶𝒸𝓉𝓊𝒶𝓁𝓁𝓎 𝒶𝒹𝓂𝒾𝓇𝑒 𝒶𝒷𝑜𝓊𝓉 𝓎𝑜𝓊 𝒾𝓈 𝓎𝑜𝓊𝓇 𝓌𝒶𝓎 𝑜𝒻 𝓈𝑒𝑒𝒾𝓃𝑔 𝓁𝒾𝒻𝑒. 𝒴𝑜𝓊 𝒽𝒶𝓋𝑒 𝓎𝑜𝓊𝓇 𝑜𝓌𝓃 𝒹𝓇𝑒𝒶𝓂𝓈, 𝓎𝑜𝓊𝓇 𝑜𝓌𝓃 𝑔𝑜𝒶𝓁𝓈, 𝒶𝓃𝒹 𝓎𝑜𝓊 𝓌𝑜𝓇𝓀 𝒽𝒶𝓇𝒹 𝓉𝑜 𝓂𝒶𝓀𝑒 𝓉𝒽𝑒𝓂 𝒸𝑜𝓂𝑒 𝓉𝓇𝓊𝑒.</p>
+
+        <p>𝐼 𝓀𝓃𝑜𝓌 𝒽𝑜𝓌 𝓂𝓊𝒸𝒽 𝓎𝑜𝓊 𝓁𝑜𝓋𝑒 𝒶𝓃𝒾𝓂𝒶𝓁𝓈, 𝑒𝓈𝓅𝑒𝒸𝒾𝒶𝓁𝓁𝓎 𝓎𝑜𝓊𝓇 𝓁𝒾𝓉𝓉𝓁𝑒 Doggy. 🐶❤️ 𝐼 𝒽𝑜𝓅𝑒 𝑜𝓃𝑒 𝒹𝒶𝓎 𝓎𝑜𝓊 𝒷𝑒𝒸𝑜𝓂𝑒 𝒶 𝓌𝑜𝓃𝒹𝑒𝓇𝒻𝓊𝓁 𝓋𝑒𝓉𝑒𝓇𝒾𝓃𝒶𝓇𝒾𝒶𝓃 𝒶𝓃𝒹 𝒽𝑒𝓁𝓅 𝓈𝑜 𝓂𝒶𝓃𝓎 𝒶𝓃𝒾𝓂𝒶𝓁𝓈. 𝒴𝑜𝓊𝓇 𝓁𝑜𝓋𝑒 𝒻𝑜𝓇 𝓎𝑜𝓊𝓇 𝒻𝒶𝓂𝒾𝓁𝓎 𝒶𝓃𝒹 𝓉𝒽𝑒 𝓌𝒶𝓎 𝓎𝑜𝓊 𝒸𝒶𝓇𝑒 𝒻𝑜𝓇 𝓉𝒽𝑒𝓂 𝒶𝓁𝓈𝑜 𝓈𝒶𝓎 𝒶 𝓁𝑜𝓉 𝒶𝒷𝑜𝓊𝓉 𝓎𝑜𝓊𝓇 𝒽𝑒𝒶𝓇𝓉.</p>
+
+        <p>𝐴𝓃𝒹 𝓎𝑒𝓈, 𝐼 𝒽𝑜𝓅𝑒 𝓎𝑜𝓊 𝓂𝒶𝓀𝑒 𝓎𝑜𝓊𝓇 𝒹𝓇𝑒𝒶𝓂 𝑜𝒻 𝑔𝑜𝒾𝓃𝑔 𝓉𝑜 𝒢𝑒𝓇𝓂𝒶𝓃𝓎 𝒻𝑜𝓇 𝒽𝒾𝑔𝒽𝑒𝓇 𝓈𝓉𝓊𝒹𝒾𝑒𝓈 𝒸𝑜𝓂𝑒 𝓉𝓇𝓊𝑒. 𝒴𝑜𝓊 𝒹𝑒𝓈𝑒𝓇𝓋𝑒 𝑒𝓋𝑒𝓇𝓎 𝒷𝒾𝓉 𝑜𝒻 𝓈𝓊𝒸𝒸𝑒𝓈𝓈 𝓉𝒽𝒶𝓉 𝓎𝑜𝓊 𝒶𝓇𝑒 𝓌𝑜𝓇𝓀𝒾𝓃𝑔 𝒻𝑜𝓇.</p>
+
+        <p>𝐴𝓃𝒹 𝓉𝒽𝒶𝓃𝓀 𝓎𝑜𝓊 𝒻𝑜𝓇 𝒶𝓁𝓌𝒶𝓎𝓈 𝑔𝒾𝓋𝒾𝓃𝑔 𝓂𝑒 𝒶𝒹𝓋𝒾𝒸𝑒, 𝑒𝓋𝑒𝓃 𝓌𝒽𝑒𝓃 𝐼 𝒹𝑜𝓃'𝓉 𝒶𝓈𝓀 𝒻𝑜𝓇 𝒾𝓉. 😂 𝒮𝑜𝓂𝑒𝓉𝒾𝓂𝑒𝓈 𝐼 𝒻𝑒𝑒𝓁 𝓁𝒾𝓀𝑒 𝐼 𝒽𝒶𝓋𝑒 𝓂𝓎 𝑜𝓌𝓃 𝓅𝑒𝓇𝓈𝑜𝓃𝒶𝓁 𝓁𝒾𝒻𝑒 𝒶𝒹𝓋𝒾𝓈𝑜𝓇! 🤭</p>
+
+        <p>𝐴𝓃𝒹 𝑜𝓃𝑒 𝓁𝒾𝓉𝓉𝓁𝑒 𝒸𝑜𝓂𝓅𝓁𝒾𝓂𝑒𝓃𝓉 𝒻𝓇𝑜𝓂 𝓂𝓎 𝓈𝒾𝒹𝑒: 𝐼 𝒹𝑜𝓃'𝓉 𝓀𝓃𝑜𝓌 𝒾𝒻 𝓎𝑜𝓊 𝓇𝑒𝒶𝓁𝒾𝓏𝑒 𝒾𝓉, 𝒷𝓊𝓉 𝓎𝑜𝓊 𝒽𝒶𝓋𝑒 𝒶 𝓌𝒶𝓎 𝑜𝒻 𝓂𝒶𝓀𝒾𝓃𝑔 𝒶𝓃 𝑜𝓇𝒹𝒾𝓃𝒶𝓇𝓎 𝒸𝑜𝓃𝓋𝑒𝓇𝓈𝒶𝓉𝒾𝑜𝓃 𝒻𝑒𝑒𝓁 𝓁𝒾𝓉𝓉𝓁𝑒 𝓂𝑜𝓇𝑒 𝓈𝓅𝑒𝒸𝒾𝒶𝓁. 𝑀𝒶𝓎𝒷𝑒 𝓎𝑜𝓊𝓇 𝓈𝓂𝒾𝓁𝑒 𝓈𝒽𝑜𝓊𝓁𝒹 𝒸𝑜𝓂𝑒 𝓌𝒾𝓉𝒽 𝒶 𝓌𝒶𝓇𝓃𝒾𝓃𝑔 𝓁𝒶𝒷𝑒𝓁: 𝒞𝒶𝓊𝓉𝒾𝑜𝓃, 𝓂𝒶𝓎 𝓂𝒶𝓀𝑒 𝓅𝑒𝑜𝓅𝓁𝑒 𝓈𝓂𝒾𝓁𝑒 𝓊𝓃𝒸𝑜𝓃𝓉𝓇𝑜𝓁𝓁𝒶𝒷𝓁𝓎! 😉😂</p>
+
+        <p>𝒮𝑜 𝓈𝓉𝒶𝓎 𝒽𝒶𝓅𝓅𝓎, 𝓈𝓉𝒶𝓎 𝒻𝑜𝒸𝓊𝓈𝑒𝒹, 𝒶𝓃𝒹 𝓃𝑒𝓋𝑒𝓇 𝓈𝓉𝑜𝓅 𝒷𝑒𝓁𝒾𝑒𝓋𝒾𝓃𝑔 𝒾𝓃 𝓎𝑜𝓊𝓇𝓈𝑒𝓁𝒻.</p>
+
+        <p>𝑀𝒶𝓎 𝓉𝒽𝒾𝓈 𝓎𝑒𝒶𝓇 𝒷𝓇𝒾𝓃𝑔 𝓎𝑜𝓊 𝒸𝓁𝑜𝓈𝑒𝓇 𝓉𝑜 𝑒𝓋𝑒𝓇𝓎 𝒹𝓇𝑒𝒶𝓂 𝓎𝑜𝓊 𝒽𝑜𝓁𝒹 𝒾𝓃 𝓎𝑜𝓊𝓇 𝒽𝑒𝒶𝓇𝓉.</p>
+
+        <p>𝐻𝒶𝓋𝑒 𝒶𝓃 𝒶𝓂𝒶𝓏𝒾𝓃𝑔 𝒷𝒾𝓇𝓉𝒽𝒹𝒶𝓎, 𝒦𝑜𝓃𝒾𝒸𝒶! 🥳🌷</p>
+
+        <p>𝒜𝓁𝓌𝒶𝓎𝓈 𝓀𝑒𝑒𝓅 𝓈𝓂𝒾𝓁𝒾𝓃𝑔! ❤️</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL SURPRISE -->
+
+  <section class="section">
+
+    <div class="wrap">
+
+      <div class="surprise">
+
+        <div class="kicker">
+          ONE LAST SURPRISE
+        </div>
+
+        <h2>A Little Birthday Magic</h2>
+
+        <div class="gift" onclick="celebrate()">
+          Apko to gift nahi chahiye, bas click karke enjoy karo! 🎁
+        </div>
+
+        <p>
+          Tap the gift for a shower of birthday
+          sparkle, because one celebration
+          is never enough!
+        </p>
+
+        <button class="btn" onclick="celebrate()">
+          Celebrate, Babes! 🎉
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    Designed with ♡ especially for Konica.
+    Happy Birthday, Sweetheart!
+  </footer>
+
+</div>
+
+
+<!-- MUSIC BUTTON -->
+
+<button id="music" class="hidden" onclick="toggleMusic()">
+  ♫ Play Birthday Music
+</button>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* FLOATING BACKGROUND DECORATIONS */
+
+(function createAmbientDecorations() {
+  const layer = document.getElementById("ambient-effects");
+  if (!layer) return;
+
+  const symbols = ["♡","✦","✧","♥","·","✿"];
+  const colours = ["#f3a8c8","#d7b5ff","#a8d8ef","#f6d58a","#f7b7a5"];
+
+  for (let i = 0; i < 26; i++) {
+    const item = document.createElement("span");
+
+    item.className = "ambient";
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.color =
+      colours[Math.floor(Math.random() * colours.length)];
+
+    item.style.fontSize =
+      (12 + Math.random() * 24) + "px";
+
+    item.style.animationDuration =
+      (12 + Math.random() * 17) + "s";
+
+    item.style.animationDelay =
+      (-Math.random() * 25) + "s";
+
+    item.style.setProperty(
+      "--drift",
+      (Math.random() * 150 - 75) + "px"
+    );
+
+    layer.appendChild(item);
+  }
+})();
+
+
+/* LOGIN SYSTEM */
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const username = document
+    .getElementById("username")
+    .value.trim().toLowerCase();
+
+  const password = document
+    .getElementById("password")
+    .value.trim();
+
+  if(username === "konica" && password === "0812") {
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("site").style.display = "block";
+
+    document.getElementById("music").classList.remove("hidden");
+
+    window.scrollTo(0,0);
+
+    celebrate();
+
+  } else {
+
+    document.getElementById("error").textContent =
+      "Incorrect username or password! Try again ❤️";
+
+  }
+
+});
+
+
+/* CONFETTI CELEBRATION */
+
+function celebrate() {
+
+  const symbols = ["💗","✨","🌸","🎉","💕","🎀"];
+
+  for(let i=0; i<65; i++) {
+
+    const el = document.createElement("span");
+
+    el.className = "confetti";
+
+    el.textContent =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.left = Math.random()*100 + "vw";
+
+    el.style.fontSize = (14 + Math.random()*20) + "px";
+
+    el.style.animationDuration =
+      (2.5 + Math.random()*2.5) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(),5200);
+
+  }
+
+}
+
+
+/* BIRTHDAY MUSIC */
+
+async function toggleMusic() {
+
+  const audio = document.getElementById("birthdayMusic");
+
+  const button = document.getElementById("music");
+
+  if(!audio) return;
+
+  if(audio.paused) {
+
+    try {
+
+      await audio.play();
+
+      button.textContent = "♫ Pause Birthday Music";
+
+    } catch(error) {
+
+      alert("Please keep birthday.mp3 in the same folder as index.html.");
+
+    }
+
+  } else {
+
+    audio.pause();
+
+    button.textContent = "♫ Play Birthday Music";
+
+  }
+
+}
+
+</script>
+
+
+<!-- MUSIC FILE -->
+
+<audio
+  id="birthdayMusic"
+  src="birthday.mp3"
+  preload="none"
+  loop>
+</audio>
+
+</body>
+</html>
